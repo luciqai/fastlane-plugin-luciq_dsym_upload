@@ -8,7 +8,7 @@ Gem::Specification.new do |spec|
   spec.name          = 'fastlane-plugin-luciq_dsym_upload'
   spec.version       = Fastlane::LuciqDsymUpload::VERSION
   spec.author        = 'Luciq'
-  spec.email         = 'iosteam@luciq.ai'
+  spec.email         = 'sdks@luciq.ai'
 
   spec.summary       = 'Plugin to upload DSYMs to Luciq Dashboard.'
   spec.homepage      = "https://github.com/luciqai/fastlane-plugin-luciq_dsym_upload"
