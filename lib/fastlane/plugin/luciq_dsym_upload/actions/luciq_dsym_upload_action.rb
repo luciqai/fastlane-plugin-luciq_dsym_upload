@@ -19,7 +19,7 @@ module Fastlane
         end
 
         endpoint = params[:end_point] || default_end_point
-        command = "curl #{endpoint} --write-out %{http_code} --silent --output /dev/null -F os=\"ios\" -F application_token=\"#{api_token}\" -F symbols_file="
+        command = "curl #{endpoint} --write-out '\\n%{http_code}' --silent -F os=\"ios\" -F application_token=\"#{api_token}\" -F symbols_file="
 
         dsym_paths = []
         # Add paths provided by the user
@@ -44,12 +44,14 @@ module Fastlane
 
         command = build_single_file_command(command, @luciq_dsyms_directory)
 
-        result = Actions.sh(command)
-        if result == '200'
+        output = Actions.sh(command)
+        http_code = output.lines.last.to_s.strip
+        body = output.lines[0..-2].join.strip
+        if http_code == '200'
           UI.success 'dSYM is successfully uploaded to Luciq 🤖'
           UI.verbose 'Removing The directory'
         else
-          UI.error "Something went wrong during Luciq dSYM upload. Status code is #{result}"
+          UI.error "Something went wrong during Luciq dSYM upload. Status code is #{http_code}. Server response: #{body}"
         end
 
         # Cleanup zip file and directory
